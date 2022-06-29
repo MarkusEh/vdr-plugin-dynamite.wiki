@@ -15,7 +15,7 @@ With your remote control you can now:
 * lock/unlock a device
 * switch a device to idle
 
-## 0.0.6: use more udev magic]
+## 0.0.6: use more udev magic
 
 Added by [lhanisch] 2011-03-24
 
