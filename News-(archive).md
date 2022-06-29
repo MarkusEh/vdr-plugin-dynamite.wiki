@@ -71,7 +71,7 @@ In this example "%k" expand to "dvb0.frontend0" for the first dvb-device.
 dynamite doesn't enumerate the udev-device-properties of the device at startup, so "dynamite_timeout_handler_arg" onyl works for devices attached by the udev-monitor.
 
 it's on the todo list...
-## Setting the watchdog-timeout with udev]
+## Setting the watchdog-timeout with udev
 
 Added by [lhanisch] 2011-02-10
 
@@ -93,6 +93,8 @@ I had to modify the vdr-patch a bit but there shouldn't be any ABI changes.
 I add a new command for cDynamicDeviceProbe called "ddpcService". With this command you can queue calls to the dynamite-Service-interface. Since the udev-monitor queues the attach-command for a new dvb-device it can't set the timeout immediately after queueing. It has to be queued, too. Hence the new command which makes this more flexible.
 
 ## What I learned about the EITScanner
+
+_there are still some non-virtual functions in cDevice that has to be made "parentDevice"-aware..._
 
 Added by [lhanisch] 2011-02-02
 
