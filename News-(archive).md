@@ -40,9 +40,9 @@ Added by [lhanisch] 2011-02-17
 
 ### What it should do
 set device to idle
-=> device close all its handles
-=> device is ignored by epg-scan
-=> any receiver/timer etc. will reactivate the device
+* device close all its handles
+* device is ignored by epg-scan
+* any receiver/timer etc. will reactivate the device
 ### Issues
 
 * dvbdevice doesn't close its ca, only frontend and demux are closed till now
