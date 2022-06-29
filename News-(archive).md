@@ -2,54 +2,56 @@ This is a copy of https://projects.vdr-developer.org/projects/plg-dynamite/news,
 created because https://projects.vdr-developer.org might come to an end
 
 News
-[0.0.6a: now with OSD](https://projects.vdr-developer.org/news/119) (1 comment)
+## 0.0.6a: now with OSD
 
-Added by [lhanisch](https://projects.vdr-developer.org/users/103) [over 11 years](https://projects.vdr-developer.org/projects/plg-dynamite/activity?from=2011-03-25) ago
+Added by [lhanisch] 2011-03-25
 
 Finally I managed to add some items to the OSD for controlling dynamite.
 With your remote control you can now:
 
-    list the attached devices
-    scan for new DVB devices (search pattern /dev/dvb/adapter*/frontend*)
-    detach a device
-    lock/unlock a device
-    switch a device to idle
+* list the attached devices
+* scan for new DVB devices (search pattern /dev/dvb/adapter*/frontend*)
+* detach a device
+* lock/unlock a device
+* switch a device to idle
 
-[0.0.6: use more udev magic](https://projects.vdr-developer.org/news/118) (3 comments)
+## 0.0.6: use more udev magic]
 
-Added by [lhanisch](https://projects.vdr-developer.org/users/103) [over 11 years](https://projects.vdr-developer.org/projects/plg-dynamite/activity?from=2011-03-24) ago
+Added by [lhanisch] 2011-03-24
 
 There are two new udev device properties which can be used by dynamite to control which devices should be attached and which not.
 
 To keep /dev/dvb/adapter2/frontend* from being attach to every vdr instance:
 
-ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}=="2", ENV{dynamite_attach}="no" 
+`ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}=="2", ENV{dynamite_attach}="no" `
 
 This would attach /dev/dvb/adapter2/frontend* to the vdr with the instance id "1" and all other frontends to the vdr instance "0":
 
-ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}=="2", ENV{dynamite_instanceid}="1" 
-ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}!="2", ENV{dynamite_instanceid}="0" 
+`ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}=="2", ENV{dynamite_instanceid}="1" 
+ACTION=="add", SUBSYSTEM=="dvb", ENV{DVB_ADAPTER_NUM}!="2", ENV{dynamite_instanceid}="0" `
 
 To bridge gaps in the numbering of the dvb adapters dynamite uses udev to scan for dvb frontends at startup.
 This ensures that every frontend will be found even if they are /dev/dvb/adapter1, /dev/dvb/adapter5 and /dev/dvb/adapter7.
-[0.0.5i: first alpha of "idle devices"](https://projects.vdr-developer.org/news/112)
 
-Added by [lhanisch](https://projects.vdr-developer.org/users/103) [over 11 years](https://projects.vdr-developer.org/projects/plg-dynamite/activity?from=2011-02-17) ago
+## 0.0.5i: first alpha of "idle devices"
 
-What it should do
+Added by [lhanisch] 2011-02-17
+
+### What it should do
 set device to idle
 => device close all its handles
 => device is ignored by epg-scan
 => any receiver/timer etc. will reactivate the device
-Issues
+### Issues
 
-    dvbdevice doesn't close its ca, only frontend and demux are closed till now
-    no automatism for setting a device into idle mode
+* dvbdevice doesn't close its ca, only frontend and demux are closed till now
+* no automatism for setting a device into idle mode
 
 (patch of vdr is modified)
+
 ## 0.0.5h: call an external program if GetTS-watchdog triggers
 
-Added by [lhanisch] 2011-02-17)
+Added by [lhanisch] 2011-02-17
 
 add to your setup.conf:
 
