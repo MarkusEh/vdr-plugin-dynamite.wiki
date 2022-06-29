@@ -1,7 +1,7 @@
 This is a copy of https://projects.vdr-developer.org/projects/plg-dynamite/news,
 created because https://projects.vdr-developer.org might come to an end
 
-News
+# News
 ## 0.0.6a: now with OSD
 
 Added by [lhanisch] 2011-03-25
