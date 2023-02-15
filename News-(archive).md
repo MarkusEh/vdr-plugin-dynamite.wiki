@@ -1,5 +1,5 @@
 This is a copy of https://projects.vdr-developer.org/projects/plg-dynamite/news,
-created because https://projects.vdr-developer.org might come to an end
+created because https://projects.vdr-developer.org is down
 
 # News
 ## 0.0.6a: now with OSD
